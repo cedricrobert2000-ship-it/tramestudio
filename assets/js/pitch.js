@@ -110,6 +110,20 @@
   });
   document.addEventListener("fullscreenchange", () => { fsBtn.textContent = document.fullscreenElement ? "Quitter" : "Présenter"; });
 
+  /* ---------- Timecode de la couverture (24 images / seconde) ---------- */
+  const tc = $("[data-tc]");
+  if (tc && !reduced) {
+    const t0 = performance.now();
+    const tick = (now) => {
+      if (cur === 0) {
+        const t = (now - t0) / 1000, f = Math.floor((t % 1) * 24), s = Math.floor(t) % 60, m = Math.floor(t / 60) % 60;
+        tc.textContent = `00:${pad(m)}:${pad(s)}:${pad(f)}`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   /* ---------- Lecteur des films (avec le son) ---------- */
   const player = $(".pplayer"), pv = $("video", player);
   let lastFocus = null;
