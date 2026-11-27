@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Page de prospection : partagée par lien, pas référencée sur Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Trame Studio × Yahya — Proposition de collaboration</title>
+  <meta name="description" content="Films parfum et contenus de marque réalisés par Trame Studio, diffusés par le créateur Yahya sur Instagram et TikTok.">
+  <meta property="og:title" content="Trame Studio × Yahya — Proposition de collaboration">
+  <meta property="og:description" content="On crée le film de votre produit, Yahya le diffuse auprès de sa communauté.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://trameraw.com/images/hero/hero-myslf.jpg">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/switzer-500.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261127">
+</head>
+<body class="pitch-page">
+
+  <!-- Barre du haut : logo, compteur, mode présentation -->
+  <header class="pbar">
+    <a class="pbar__logo" href="index.html" aria-label="Trame Studio, retour au site">T.</a>
+    <span class="pbar__title">Trame Studio × Yahya</span>
+    <span class="pbar__count" aria-live="polite"><b data-cur>01</b> / <span data-total>09</span></span>
+    <button class="pbar__btn" type="button" data-fullscreen>Présenter</button>
+    <i class="pbar__progress" aria-hidden="true"><i data-progress></i></i>
+  </header>
+
+  <nav class="pdots" aria-label="Diapositives"></nav>
+  <div class="parrows">
+    <button type="button" data-prev aria-label="Diapositive précédente">↑</button>
+    <button type="button" data-next aria-label="Diapositive suivante">↓</button>
+  </div>
+
+  <main class="deck" id="deck">
+
+    <!-- 01 · COUVERTURE -->
+    <section class="slide slide--cover" data-title="Couverture">
+      <video class="slide__bg" data-src="videos/hero-myslf.mp4" poster="images/hero/hero-myslf.jpg" muted loop playsinline aria-hidden="true"></video>
+      <div class="slide__shade"></div>
+      <div class="slide__in">
+        <p class="pk">Proposition de collaboration · 2026</p>
+        <h1 class="ptitle">Trame Studio <span class="soft">× Yahya</span></h1>
+        <p class="plead">On réalise le film de votre produit. Yahya le présente à sa communauté sur Instagram et TikTok.</p>
+        <p class="pnote">Faites défiler ou utilisez les flèches du clavier</p>
+      </div>
+    </section>
+
+    <!-- 02 · LE PRINCIPE -->
+    <section class="slide" data-title="Le principe">
+      <div class="slide__in">
+        <p class="pk">01 · Le principe</p>
+        <h2 class="ph2">On crée. <span class="soft">Yahya diffuse.</span></h2>
+        <div class="pgrid pgrid--3">
+          <article class="pcard"><span class="pn">01</span><h3>Le film</h3><p>Trame Studio tourne et monte un film et des photos de votre produit, avec une qualité de publicité.</p></article>
+          <article class="pcard"><span class="pn">02</span><h3>La diffusion</h3><p>Yahya publie le contenu sur son Instagram et son TikTok, avec son ton et sa façon de parler à sa communauté.</p></article>
+          <article class="pcard"><span class="pn">03</span><h3>Les contenus</h3><p>Vous gardez le film, les reels et les photos pour vos propres réseaux, votre site et vos publicités.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · YAHYA -->
+    <section class="slide" data-title="Le créateur">
+      <div class="slide__in psplit">
+        <div class="psplit__media"><img src="images/influence/myslf.jpg" alt="Yahya avec le parfum MYSLF" loading="lazy"></div>
+        <div>
+          <p class="pk">02 · Le créateur</p>
+          <h2 class="ph2">Yahya</h2>
+          <p class="plead">Créateur de contenu basé à Paris. Une communauté jeune et active sur Instagram et TikTok, qui le suit pour son humour, son style et ses avis.</p>
+          <div class="pstats" id="pitch-stats"></div>
+          <div class="plinks" id="pitch-links"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · FILMS PARFUM -->
+    <section class="slide" data-title="Films parfum">
+      <div class="slide__in">
+        <p class="pk">03 · Ce qu'on a déjà fait ensemble</p>
+        <h2 class="ph2">Trois films parfum <span class="soft">tournés avec Yahya.</span></h2>
+        <div class="preels">
+          <button class="preel" type="button" data-full="videos/sauvage.mp4" aria-label="Lire le film Sauvage">
+            <video data-src="videos/sauvage-preview.mp4" poster="images/influence/sauvage-parfum.jpg" muted loop playsinline></video>
+            <span class="preel__cap"><b>Sauvage</b><small>Dior Sauvage Elixir</small></span><span class="preel__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="preel" type="button" data-full="videos/myslf.mp4" aria-label="Lire le film MYSLF">
+            <video data-src="videos/myslf-preview.mp4" poster="images/influence/myslf.jpg" muted loop playsinline></video>
+            <span class="preel__cap"><b>MYSLF</b><small>Yves Saint Laurent</small></span><span class="preel__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="preel" type="button" data-full="videos/paradigme.mp4" aria-label="Lire le film Paradigme">
+            <video data-src="videos/paradigme-preview.mp4" poster="images/influence/paradigme.jpg" muted loop playsinline></video>
+            <span class="preel__cap"><b>Paradigme</b><small>Prada</small></span><span class="preel__play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <p class="pnote">Formats verticaux 9:16, prêts pour Instagram et TikTok. Touchez un film pour le lancer avec le son.</p>
+      </div>
+    </section>
+
+    <!-- 05 · MARQUE -->
+    <section class="slide" data-title="Film de marque">
+      <div class="slide__in psplit psplit--rev">
+        <div class="psplit__media psplit__media--wide">
+          <video data-src="videos/loop-alone.mp4" poster="images/cinema/alone.jpg" muted loop playsinline aria-hidden="true"></video>
+        </div>
+        <div>
+          <p class="pk">04 · Pour les marques</p>
+          <h2 class="ph2">Alone <span class="soft">film de marque</span></h2>
+          <p class="plead">Pour la marque Alone, nous avons réalisé un film, un reel et une série de photos. Le même travail est possible pour votre parfum, votre collection ou votre produit.</p>
+          <a class="btn" href="influence.html#alone">Voir le projet Alone →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · L'OFFRE -->
+    <section class="slide" data-title="L'offre">
+      <div class="slide__in">
+        <p class="pk">05 · Ce que vous recevez</p>
+        <h2 class="ph2">Une campagne <span class="soft">clé en main.</span></h2>
+        <div class="pgrid pgrid--3">
+          <article class="pcard pcard--offer"><h3>Essentiel</h3><ul><li>1 reel 9:16 tourné et monté</li><li>Publication sur Instagram et TikTok</li><li>Stories de lancement</li><li>Bilan des statistiques</li></ul><p class="pprice">Sur devis</p></article>
+          <article class="pcard pcard--offer pcard--hl"><h3>Campagne</h3><ul><li>1 film 16:9 + 3 reels 9:16</li><li>Série de photos produit</li><li>Publications et stories sur les deux réseaux</li><li>Droits d'utilisation pour vos réseaux</li><li>Bilan des statistiques</li></ul><p class="pprice">Sur devis</p></article>
+          <article class="pcard pcard--offer"><h3>Sur mesure</h3><ul><li>Lancement de produit, événement ou collection</li><li>Plusieurs créateurs possibles</li><li>Contenus pour la publicité payante</li><li>Calendrier sur plusieurs mois</li></ul><p class="pprice">Sur devis</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · POURQUOI NOUS -->
+    <section class="slide" data-title="Pourquoi nous">
+      <div class="slide__in">
+        <p class="pk">06 · Pourquoi nous faire confiance</p>
+        <h2 class="ph2">Une seule équipe, <span class="soft">du tournage à la publication.</span></h2>
+        <div class="pgrid pgrid--2">
+          <article class="pcard"><h3>Une image de qualité pub</h3><p>Lumière, cadrage, étalonnage et son : vos produits sont filmés comme dans une campagne, pas comme un simple post.</p></article>
+          <article class="pcard"><h3>Un créateur qui connaît son public</h3><p>Yahya choisit avec nous le ton et le format qui fonctionnent auprès de sa communauté.</p></article>
+          <article class="pcard"><h3>Des contenus réutilisables</h3><p>16:9, 9:16 et 4:5 : vous recevez les bons formats pour vos réseaux, votre site et vos publicités.</p></article>
+          <article class="pcard"><h3>Des résultats mesurés</h3><p>Après publication, vous recevez les chiffres : vues, portée, interactions et clics.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · DÉROULÉ -->
+    <section class="slide" data-title="Déroulé">
+      <div class="slide__in">
+        <p class="pk">07 · Comment ça se passe</p>
+        <h2 class="ph2">De la première idée <span class="soft">au bilan.</span></h2>
+        <ol class="ptimeline">
+          <li><b>Brief</b><span>Votre produit, votre message, votre cible et vos dates.</span></li>
+          <li><b>Tournage</b><span>Une journée de tournage avec Yahya, photo et vidéo.</span></li>
+          <li><b>Validation</b><span>Vous validez le montage avant toute publication.</span></li>
+          <li><b>Publication</b><span>Posts et stories aux dates convenues ensemble.</span></li>
+          <li><b>Bilan</b><span>Les statistiques de la campagne, envoyées après 7 jours.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 09 · CONTACT -->
+    <section class="slide slide--end" data-title="Contact">
+      <video class="slide__bg" data-src="videos/loop-sauvage.mp4" poster="images/cinema/sauvage.jpg" muted loop playsinline aria-hidden="true"></video>
+      <div class="slide__shade"></div>
+      <div class="slide__in">
+        <p class="pk">08 · Parlons de votre campagne</p>
+        <h2 class="ptitle">Votre produit, <span class="soft">notre film.</span></h2>
+        <p class="plead">On vous répond rapidement avec une proposition adaptée à votre lancement.</p>
+        <div class="pctas">
+          <a class="btn" href="contact.html?projet=Marque">Nous contacter →</a>
+          <a class="pchip" data-mailto href="#">E-mail</a>
+          <a class="pchip" data-insta href="#" target="_blank" rel="noopener noreferrer">Instagram du studio</a>
+          <a class="pchip" href="index.html">Voir le site</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lecteur plein écran des films -->
+  <div class="pplayer" hidden>
+    <button type="button" class="pplayer__close" aria-label="Fermer la vidéo">✕</button>
+    <video controls playsinline></video>
+  </div>
+
+  <script src="assets/js/data.js?v=20261127"></script>
+  <script src="assets/js/pitch.js?v=20261127"></script>
+</body>
+</html>

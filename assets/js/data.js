@@ -46,6 +46,22 @@ window.TRAME = {
     { img: "works/mariage-retour.jpg", year: "2026", cat: "mariage" },
   ],
 
+  /* PITCH (pitch.html) — chiffres publics de Yahya.
+     ⚠ À vérifier et mettre à jour avant chaque envoi (ouvrez ses profils et recopiez les nombres).
+     Laissez value vide ("") pour masquer une ligne. */
+  pitch: {
+    stats: [
+      { value: "31K", label: "Abonnés Instagram" },
+      { value: "57K", label: "Abonnés TikTok" },
+      { value: "88K", label: "Audience cumulée" },
+      { value: "",    label: "Vues moyennes par reel" },   // ex. "25K" : demandez ses statistiques à Yahya
+    ],
+    links: [
+      { label: "Instagram · @yahya.achou", url: "https://www.instagram.com/yahya.achou/" },
+      { label: "TikTok · @yahyaachou",     url: "https://www.tiktok.com/@yahyaachou" },
+    ],
+  },
+
   /* Projets empilés sur l'accueil (section « Nos derniers projets ») — images 16:9 */
   projects: [
     { title: "Alone",              cat: "Marque · Film",          year: "2026", img: "cinema/alone.jpg",     href: "influence.html#alone" },
