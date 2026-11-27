@@ -40,7 +40,7 @@
   let cur = 0;
   const goTo = (i) => {
     const n = Math.max(0, Math.min(slides.length - 1, i));
-    slides[n].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    deck.scrollTo({ left: slides[n].offsetLeft, behavior: reduced ? "auto" : "smooth" });
   };
   dotBtns.forEach((b, i) => b.addEventListener("click", () => goTo(i)));
   $("[data-prev]").addEventListener("click", () => goTo(cur - 1));
@@ -70,9 +70,25 @@
   };
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) setActive(slides.indexOf(e.target)); });
-  }, { root: deck, threshold: 0.55 });
+  }, { root: deck, threshold: 0.6 });
   slides.forEach((s) => io.observe(s));
   setActive(0);
+
+  /* ---------- Molette / trackpad vertical → diapo suivante (défilement horizontal) ---------- */
+  let lock = 0;
+  deck.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;           // geste horizontal : défilement natif
+    const s = slides[cur];
+    const down = e.deltaY > 0;
+    // diapo plus haute que l'écran (mobile, petits écrans) : on la laisse défiler d'abord
+    const canScroll = down ? s.scrollTop + s.clientHeight < s.scrollHeight - 2 : s.scrollTop > 2;
+    if (s.scrollHeight > s.clientHeight + 2 && canScroll) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now < lock || Math.abs(e.deltaY) < 4) return;
+    lock = now + 750;
+    goTo(cur + (down ? 1 : -1));
+  }, { passive: false });
 
   /* ---------- Clavier : flèches, espace, Page suivante, Début / Fin ---------- */
   addEventListener("keydown", (e) => {

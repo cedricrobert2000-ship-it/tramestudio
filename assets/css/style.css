@@ -1000,10 +1000,11 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
    PITCH (pitch.html) — présentation en diapositives plein écran
    ========================================================================== */
 .pitch-page { overflow: hidden; height: 100vh; height: 100svh; background: var(--bg); color: var(--ink); font-family: var(--font); }
-.deck { height: 100vh; height: 100svh; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.deck { display: flex; height: 100vh; height: 100svh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
 .deck::-webkit-scrollbar { display: none; }
-.slide { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: 96px var(--gutter) 72px; scroll-snap-align: start; overflow: hidden; isolation: isolate; border-top: 1px solid var(--line); }
-.slide:first-child { border-top: 0; }
+.slide { position: relative; display: flex; align-items: center; flex: 0 0 100%; width: 100%; height: 100vh; height: 100svh; padding: 96px var(--gutter) 88px; scroll-snap-align: start; scroll-snap-stop: always; overflow-x: hidden; overflow-y: auto; isolation: isolate; border-left: 1px solid var(--line); scrollbar-width: none; }
+.slide::-webkit-scrollbar { display: none; }
+.slide:first-child { border-left: 0; }
 .slide__in { position: relative; z-index: 2; width: 100%; max-width: var(--container); margin-inline: auto; }
 .slide__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .slide__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.45) 55%, rgba(0,0,0,.2)), linear-gradient(to top, rgba(0,0,0,.7), transparent 45%); }
@@ -1086,11 +1087,11 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
 .pbar__progress i { position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
 
 /* Points et flèches */
-.pdots { position: fixed; right: 22px; top: 50%; z-index: 20; display: flex; flex-direction: column; gap: 10px; transform: translateY(-50%); }
+.pdots { position: fixed; left: 50%; bottom: 36px; z-index: 20; display: flex; gap: 10px; transform: translateX(-50%); }
 .pdots button { position: relative; width: 8px; height: 8px; padding: 0; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: none; cursor: pointer; transition: background .3s, transform .3s; }
 .pdots button.is-on { background: #fff; transform: scale(1.25); }
-.pdots button span { position: absolute; right: 18px; top: 50%; padding: 4px 8px; border-radius: var(--radius); background: #fff; color: #000; font-size: 11px; font-weight: 600; white-space: nowrap; text-transform: uppercase; opacity: 0; pointer-events: none; transform: translate(6px, -50%); transition: opacity .25s, transform .25s; }
-.pdots button:hover span, .pdots button:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+.pdots button span { position: absolute; bottom: 18px; left: 50%; padding: 4px 8px; border-radius: var(--radius); background: #fff; color: #000; font-size: 11px; font-weight: 600; white-space: nowrap; text-transform: uppercase; opacity: 0; pointer-events: none; transform: translate(-50%, 6px); transition: opacity .25s, transform .25s; }
+.pdots button:hover span, .pdots button:focus-visible span { opacity: 1; transform: translate(-50%, 0); }
 .parrows { position: fixed; right: var(--gutter); bottom: 22px; z-index: 20; display: flex; gap: 8px; }
 .parrows button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(0,0,0,.4); color: #fff; font-size: 16px; cursor: pointer; transition: background .3s, color .3s, opacity .3s; }
 .parrows button:hover { background: #fff; color: #000; }
@@ -1110,16 +1111,18 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .psplit__media { max-height: 42vh; aspect-ratio: 4 / 3; }
 }
 @media (max-width: 767px) {
-  .deck { scroll-snap-type: y proximity; }
   .slide { align-items: flex-start; padding: 88px var(--gutter) 96px; }
   .slide--cover, .slide--end { align-items: flex-end; }
   .pbar { gap: 12px; padding: 14px var(--gutter); }
   .pbar__title { display: none; }
   .pdots { display: none; }
+  .pbar__btn { display: none; }
   .parrows { bottom: 16px; }
-  .preels { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); scrollbar-width: none; }
-  .preels::-webkit-scrollbar { display: none; }
-  .preel { max-height: none; scroll-snap-align: start; }
+  .preels { gap: 8px; }
+  .preel { max-height: none; }
+  .preel__cap b { font-size: 14px; }
+  .preel__cap small { display: none; }
+  .preel__play { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
   .pcard { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
