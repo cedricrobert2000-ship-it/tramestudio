@@ -845,7 +845,7 @@ html.smooth { scroll-behavior: auto; }
 .film.is-previewing img { opacity: 0; }
 .film.is-previewing .film__play { opacity: 0; }
 .film__play { transition: transform .5s var(--ease), opacity .3s; }
-/* Influence : 3 films Yayha, bloc marque Alone */
+/* Influence : 3 films Yahya, bloc marque Alone */
 .films--three { grid-template-columns: repeat(3, 1fr); max-width: 980px; }
 .films--brand { grid-template-columns: 2.6fr 1fr; align-items: stretch; margin-bottom: 16px; }
 .films--brand .film--film { aspect-ratio: auto; height: 100%; }
@@ -1092,8 +1092,11 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
 .pdots button.is-on { background: #fff; transform: scale(1.25); }
 .pdots button span { position: absolute; bottom: 18px; left: 50%; padding: 4px 8px; border-radius: var(--radius); background: #fff; color: #000; font-size: 11px; font-weight: 600; white-space: nowrap; text-transform: uppercase; opacity: 0; pointer-events: none; transform: translate(-50%, 6px); transition: opacity .25s, transform .25s; }
 .pdots button:hover span, .pdots button:focus-visible span { opacity: 1; transform: translate(-50%, 0); }
-.parrows { position: fixed; right: var(--gutter); bottom: 22px; z-index: 20; display: flex; gap: 8px; }
-.parrows button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(0,0,0,.4); color: #fff; font-size: 16px; cursor: pointer; transition: background .3s, color .3s, opacity .3s; }
+.parrows { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.parrows button { position: absolute; top: 50%; pointer-events: auto; transform: translateY(-50%); }
+.parrows [data-prev] { left: 14px; }
+.parrows [data-next] { right: 14px; }
+.parrows button { display: grid; place-items: center; width: 52px; height: 52px; backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(0,0,0,.4); color: #fff; font-size: 16px; cursor: pointer; transition: background .3s, color .3s, opacity .3s; }
 .parrows button:hover { background: #fff; color: #000; }
 .parrows button:disabled { opacity: .25; pointer-events: none; }
 
@@ -1117,7 +1120,7 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .pbar__title { display: none; }
   .pdots { display: none; }
   .pbar__btn { display: none; }
-  .parrows { bottom: 16px; }
+  .parrows button { top: auto; bottom: 16px; width: 44px; height: 44px; transform: none; }
   .preels { gap: 8px; }
   .preel { max-height: none; }
   .preel__cap b { font-size: 14px; }
@@ -1128,3 +1131,6 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
 @media (prefers-reduced-motion: reduce) {
   .slide__in > *, .psplit > div > *, .psplit__media { opacity: 1; transform: none; filter: none; transition: none; }
 }
+
+/* Pitch : marge sur les côtés pour laisser la place aux flèches */
+@media (min-width: 768px) { .slide { padding-inline: max(var(--gutter), 84px); } }

@@ -47,14 +47,15 @@ window.TRAME = {
   ],
 
   /* PITCH (pitch.html) — chiffres publics de Yahya.
-     ⚠ À vérifier et mettre à jour avant chaque envoi (ouvrez ses profils et recopiez les nombres).
+     Chiffres donnés par le studio (novembre 2026). Mettez-les à jour avant chaque envoi.
      Laissez value vide ("") pour masquer une ligne. */
   pitch: {
     stats: [
-      { value: "31K", label: "Abonnés Instagram" },
-      { value: "57K", label: "Abonnés TikTok" },
-      { value: "88K", label: "Audience cumulée" },
-      { value: "",    label: "Vues moyennes par reel" },   // ex. "25K" : demandez ses statistiques à Yahya
+      { value: "59,8K", label: "Abonnés Instagram" },
+      { value: "58,9K", label: "Abonnés TikTok" },
+      { value: "6,7M",  label: "J'aime sur TikTok" },
+      { value: "118K+", label: "Audience cumulée" },
+      { value: "",      label: "Vues moyennes par reel" },   // ex. "25K" : demandez ses statistiques à Yahya
     ],
     links: [
       { label: "Instagram · @yahya.achou", url: "https://www.instagram.com/yahya.achou/" },
@@ -66,9 +67,9 @@ window.TRAME = {
   projects: [
     { title: "Alone",              cat: "Marque · Film",          year: "2026", img: "cinema/alone.jpg",     href: "influence.html#alone" },
     { title: "Diagonale des Fous", cat: "Sport · Grand Raid",     year: "2026", img: "cinema/diagonale.jpg", href: "sport.html" },
-    { title: "Sauvage — Yayha",    cat: "Influence · Parfum",     year: "2026", img: "cinema/sauvage.jpg",   href: "influence.html#reels" },
+    { title: "Sauvage — Yahya",    cat: "Influence · Parfum",     year: "2026", img: "cinema/sauvage.jpg",   href: "influence.html#reels" },
     { title: "Un mariage",         cat: "Mariage · Photo & film", year: "2026", img: "cinema/mariage.jpg",   href: "mariage.html" },
-    { title: "MYSLF — Yayha",      cat: "Influence · Parfum",     year: "2026", img: "cinema/myslf.jpg",     href: "influence.html#reels" },
+    { title: "MYSLF — Yahya",      cat: "Influence · Parfum",     year: "2026", img: "cinema/myslf.jpg",     href: "influence.html#reels" },
   ],
 
   /* MARIAGE — la galerie de la page mariage.html */
@@ -103,9 +104,9 @@ window.TRAME = {
   influence: {
     // Vidéos hébergées sur le site (dossier videos/) : lues directement, sans Instagram ni TikTok
     reels: [
-      { title: "Sauvage",   client: "Yayha · Dior", poster: "influence/sauvage-parfum.jpg",   video: "videos/sauvage.mp4",   preview: "videos/sauvage-preview.mp4" },
-      { title: "MYSLF",     client: "Yayha · YSL",  poster: "influence/myslf.jpg",     video: "videos/myslf.mp4",     preview: "videos/myslf-preview.mp4" },
-      { title: "Paradigme", client: "Yayha · Prada", poster: "influence/paradigme.jpg", video: "videos/paradigme.mp4", preview: "videos/paradigme-preview.mp4" },
+      { title: "Sauvage",   client: "Yahya · Dior", poster: "influence/sauvage-parfum.jpg",   video: "videos/sauvage.mp4",   preview: "videos/sauvage-preview.mp4" },
+      { title: "MYSLF",     client: "Yahya · YSL",  poster: "influence/myslf.jpg",     video: "videos/myslf.mp4",     preview: "videos/myslf-preview.mp4" },
+      { title: "Paradigme", client: "Yahya · Prada", poster: "influence/paradigme.jpg", video: "videos/paradigme.mp4", preview: "videos/paradigme-preview.mp4" },
     ],
     // ALONE — photo & vidéo de marque
     alone: {
@@ -186,9 +187,9 @@ window.TRAME = {
   /* Films & reels mis en avant sur l'accueil */
   films: [
     { format: "film", title: "Alone",     tag: "Marque · Film",       poster: "films/alone.jpg",         video: "videos/alone-film.mp4", preview: "videos/alone-film-preview.mp4" },
-    { format: "reel", title: "Sauvage",   tag: "Influence · Yayha",   poster: "influence/sauvage-parfum.jpg",   video: "videos/sauvage.mp4",    preview: "videos/sauvage-preview.mp4" },
-    { format: "reel", title: "MYSLF",     tag: "Influence · Yayha",   poster: "influence/myslf.jpg",     video: "videos/myslf.mp4",      preview: "videos/myslf-preview.mp4" },
-    { format: "reel", title: "Paradigme", tag: "Influence · Yayha",   poster: "influence/paradigme.jpg", video: "videos/paradigme.mp4",  preview: "videos/paradigme-preview.mp4" },
+    { format: "reel", title: "Sauvage",   tag: "Influence · Yahya",   poster: "influence/sauvage-parfum.jpg",   video: "videos/sauvage.mp4",    preview: "videos/sauvage-preview.mp4" },
+    { format: "reel", title: "MYSLF",     tag: "Influence · Yahya",   poster: "influence/myslf.jpg",     video: "videos/myslf.mp4",      preview: "videos/myslf-preview.mp4" },
+    { format: "reel", title: "Paradigme", tag: "Influence · Yahya",   poster: "influence/paradigme.jpg", video: "videos/paradigme.mp4",  preview: "videos/paradigme-preview.mp4" },
     { format: "film", title: "Diagonale des Fous", tag: "Sport · Film", poster: "films/diagonale.jpg", embed: "", video: "" },
     { format: "reel", title: "Dossard 1635",       tag: "Sport · Reel", poster: "reels/01.jpg",        embed: "", video: "" },
   ],

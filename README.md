@@ -8,7 +8,7 @@ Site statique (HTML, CSS, JS), sans dépendance, prêt pour GitHub Pages.
 - `index.html` : accueil (header plein écran, présentation, travaux, films & reels, services, méthode, FAQ, contact)
 - `mariage.html` : page dédiée au mariage (offre, galerie, déroulé, FAQ)
 - `sport.html` : les sessions sport (Session 01 : Diagonale des Fous), une section par session
-- `influence.html` : reels et contenus pour influenceurs (Yayha)
+- `influence.html` : reels et contenus pour influenceurs (Yahya)
 - `contact.html` : formulaire de contact (envoi par e-mail via FormSubmit, anti-spam, consentement RGPD)
 - `hotels.html` : photo & vidéo pour hôtels et logements (page de démarchage)
 - `cinema.html` : films, carnets de voyage et acting (carrousel 16:9 sur l'accueil : `cinema.slides` dans data.js)
