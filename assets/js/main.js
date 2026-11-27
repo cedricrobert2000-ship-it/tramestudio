@@ -819,11 +819,12 @@
   const stackList = $("#stack-list");
   if (stackList && D.projects) {
     stackList.innerHTML = D.projects.map((p, i) => `
-      <a class="stack__card" href="${esc(p.href)}" style="--i:${i}">
+      <a class="stack__card" href="${esc(p.href)}" data-i="${i}">
         <span class="stack__media"><img src="${img(p.img)}" alt="${esc(p.title)} : ${esc(p.cat)}" loading="lazy" decoding="async"></span>
         <span class="stack__cap"><span><b>${esc(p.title)}</b><small>${esc(p.cat)}</small></span><span>${esc(p.year)}</span></span>
       </a>`).join("");
     const cards = $$(".stack__card", stackList);
+    cards.forEach((c) => c.style.setProperty("--i", c.dataset.i));
     if (!reduced) {
       let queued = false;
       const stackUpdate = () => {

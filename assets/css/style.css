@@ -1229,3 +1229,80 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .ptile figcaption b { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .pfilm__row, .pgrain, .phud i { animation: none; } }
+
+/* Pitch : films toujours au format 9:16 exact (aucun recadrage) */
+.preels { display: flex; flex-wrap: nowrap; gap: 16px; max-width: none; }
+.preel { flex: 0 0 auto; width: auto; height: min(54vh, 580px); max-height: none; aspect-ratio: 9 / 16; }
+@media (max-width: 767px) {
+  .preels { gap: 8px; }
+  .preel { width: calc((100% - 16px) / 3); height: auto; }
+}
+
+/* Pitch : une seule proposition */
+.poffer { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+.poffer__card { margin-top: clamp(20px, 3vh, 32px); padding: clamp(20px, 2.4vw, 32px); border: 1px solid rgba(255,255,255,.22); border-radius: var(--radius-card); background: radial-gradient(120% 90% at 85% 0%, #171717, #070707 70%); }
+.poffer__head { margin-bottom: 14px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.poffer__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; padding: 0; list-style: none; }
+.poffer__list li { display: grid; gap: 3px; padding-left: 18px; position: relative; }
+.poffer__list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 1px; background: #fff; }
+.poffer__list b { font-size: 16px; font-weight: 600; }
+.poffer__list small { color: var(--ink-soft); font-size: 13px; line-height: 1.45; }
+.poffer__foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.poffer__media { position: relative; height: min(70vh, 640px); }
+.poffer__media img { position: absolute; object-fit: cover; border-radius: var(--radius-card); box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.poffer__media img:first-child { top: 0; right: 0; width: 72%; height: 78%; transform: translateY(20px); }
+.poffer__media img:last-child { bottom: 0; left: 0; width: 52%; height: 52%; transform: translateY(40px); transition-delay: .15s; }
+.slide.is-active .poffer__media img { transform: none; }
+.slide--offer .slide__in > * { opacity: 1; transform: none; filter: none; }
+.poffer__txt > *, .poffer__media { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.slide.is-in .poffer__txt > *, .slide.is-in .poffer__media { opacity: 1; transform: none; }
+.slide.is-in .poffer__txt > *:nth-child(2) { transition-delay: .08s; }
+.slide.is-in .poffer__txt > *:nth-child(3) { transition-delay: .16s; }
+.slide.is-in .poffer__txt > *:nth-child(4) { transition-delay: .24s; }
+.slide.is-in .poffer__media { transition-delay: .2s; }
+@media (max-width: 900px) {
+  .poffer { grid-template-columns: 1fr; }
+  .poffer__media { display: none; }
+  .poffer__list { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* Pitch : tableau des statistiques */
+.pdash { display: grid; gap: 12px; margin-top: clamp(20px, 3vh, 32px); }
+.pdash__cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pdash__card { display: grid; gap: 18px; padding: 18px 20px 20px; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); backdrop-filter: blur(10px); transition: border-color .4s, transform .5s var(--ease); }
+.pdash__card:hover { border-color: rgba(255,255,255,.45); transform: translateY(-3px); }
+.pdash__top { display: flex; align-items: center; gap: 12px; }
+.pdash__top b { display: block; font-size: 15px; font-weight: 600; }
+.pdash__top small { display: block; color: var(--ink-soft); font-size: 12px; }
+.pdash__top > i { margin-left: auto; color: var(--ink-soft); font-style: normal; }
+.pdash__ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #fff; color: #000; }
+.pdash__ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pdash__ico svg .f { fill: currentColor; stroke: none; }
+.pdash__metrics { display: flex; gap: 28px; }
+.pdash__m strong { display: block; font-size: clamp(38px, 3.6vw, 60px); font-weight: 600; line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.pdash__m small { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.pdash__total { display: grid; gap: 12px; padding: 18px 20px; border-radius: 10px; background: #fff; color: #0b0b0b; }
+.pdash__total > div:first-child { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.pdash__total strong { font-size: clamp(34px, 3vw, 48px); font-weight: 600; line-height: .9; letter-spacing: -.05em; }
+.pdash__total small { color: rgba(0,0,0,.6); font-size: 13px; }
+.pdash__split { display: flex; gap: 4px; height: 8px; }
+.pdash__split i { width: 0; border-radius: 4px; background: #0b0b0b; transition: width 1.6s var(--ease) .3s; }
+.pdash__split i + i { background: rgba(0,0,0,.28); }
+.slide.is-active .pdash__split i { width: var(--w); }
+.pdash__legend { display: flex; gap: 18px; font-size: 11px; font-weight: 600; text-transform: uppercase; color: rgba(0,0,0,.6); }
+.pdash__legend span { display: flex; align-items: center; gap: 6px; }
+.pdash__legend i { width: 8px; height: 8px; border-radius: 2px; background: #0b0b0b; }
+.pdash__legend span + span i { background: rgba(0,0,0,.28); }
+.pdash__views { color: var(--ink-soft); font-size: 14px; }
+.pdash__views strong { color: var(--ink); }
+.pcreator__txt .plead { font-size: clamp(16px, 1.3vw, 19px); }
+
+/* Pitch : diapo « proposition » moins haute */
+.slide--offer .ph2 { font-size: clamp(30px, 3.4vw, 54px); }
+.slide--offer .plead { margin-top: 14px; font-size: 16px; }
+.poffer__list { gap: 10px 28px; }
+@media (max-width: 767px) {
+  .pdash__cards { grid-template-columns: 1fr; gap: 8px; }
+  .pdash__card { gap: 12px; padding: 14px 16px; }
+  .pdash__m strong { font-size: 34px; }
+}

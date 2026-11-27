@@ -50,17 +50,15 @@ window.TRAME = {
      Chiffres donnés par le studio (novembre 2026). Mettez-les à jour avant chaque envoi.
      Laissez value vide ("") pour masquer une ligne. */
   pitch: {
-    stats: [
-      { value: "59,8K", label: "Abonnés Instagram" },
-      { value: "58,9K", label: "Abonnés TikTok" },
-      { value: "6,7M",  label: "J'aime sur TikTok" },
-      { value: "118K+", label: "Audience cumulée" },
-      { value: "",      label: "Vues moyennes par reel" },   // ex. "25K" : demandez ses statistiques à Yahya
+    // n = valeur exacte (pour l'animation et la barre de répartition), value = texte affiché
+    platforms: [
+      { name: "Instagram", handle: "@yahya.achou", url: "https://www.instagram.com/yahya.achou/",
+        metrics: [{ n: 59800, value: "59,8K", label: "abonnés" }] },
+      { name: "TikTok", handle: "@yahyaachou", url: "https://www.tiktok.com/@yahyaachou",
+        metrics: [{ n: 58900, value: "58,9K", label: "abonnés" }, { n: 6700000, value: "6,7M", label: "j'aime" }] },
     ],
-    links: [
-      { label: "Instagram · @yahya.achou", url: "https://www.instagram.com/yahya.achou/" },
-      { label: "TikTok · @yahyaachou",     url: "https://www.tiktok.com/@yahyaachou" },
-    ],
+    total: { value: "118K+", label: "personnes touchées sur les deux réseaux" },
+    avgViews: "",   // ex. "25K" : vues moyennes par reel (statistiques à demander à Yahya)
   },
 
   /* Projets empilés sur l'accueil (section « Nos derniers projets ») — images 16:9 */

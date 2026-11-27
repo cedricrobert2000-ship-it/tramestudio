@@ -21,13 +21,49 @@
   /* ---------- Chiffres et liens du créateur (data.js → pitch) ---------- */
   const P = D.pitch || {};
   const statsEl = $("#pitch-stats");
-  if (statsEl && P.stats) {
-    statsEl.innerHTML = P.stats.filter((s) => s.value).map((s) => `<div class="pstat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("");
+  const fmt = (n, ref) => {
+    // même unité que la valeur affichée (K ou M), virgule à la française
+    const unit = /M/i.test(ref) ? 1e6 : /K/i.test(ref) ? 1e3 : 1;
+    const dec = /,/.test(ref) ? 1 : 0;
+    return (n / unit).toFixed(dec).replace(".", ",") + (unit === 1e6 ? "M" : unit === 1e3 ? "K" : "");
+  };
+  const icons = {
+    Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="f"/></svg>',
+    TikTok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.4 4.3 5 4.6"/></svg>',
+  };
+  if (statsEl && P.platforms) {
+    const subs = P.platforms.map((p) => (p.metrics[0] || {}).n || 0);
+    const sum = subs.reduce((a, b) => a + b, 0) || 1;
+    statsEl.innerHTML = `
+      <div class="pdash__cards">${P.platforms.map((p) => `
+        <a class="pdash__card" href="${esc(safeUrl(p.url) || "#")}" target="_blank" rel="noopener noreferrer">
+          <span class="pdash__top"><span class="pdash__ico">${icons[p.name] || ""}</span><span><b>${esc(p.name)}</b><small>${esc(p.handle)}</small></span><i aria-hidden="true">↗</i></span>
+          <span class="pdash__metrics">${p.metrics.map((m) => `<span class="pdash__m"><strong data-count="${Number(m.n) || 0}" data-ref="${esc(m.value)}">${esc(m.value)}</strong><small>${esc(m.label)}</small></span>`).join("")}</span>
+        </a>`).join("")}
+      </div>
+      <div class="pdash__total">
+        <div><strong>${esc(P.total ? P.total.value : "")}</strong><small>${esc(P.total ? P.total.label : "")}</small></div>
+        <div class="pdash__split" aria-hidden="true">${P.platforms.map((p, k) => `<i data-w="${((subs[k] / sum) * 100).toFixed(1)}"></i>`).join("")}</div>
+        <div class="pdash__legend">${P.platforms.map((p, k) => `<span><i></i>${esc(p.name)} ${Math.round((subs[k] / sum) * 100)} %</span>`).join("")}</div>
+      </div>
+      ${P.avgViews ? `<p class="pdash__views"><strong>${esc(P.avgViews)}</strong> vues moyennes par reel</p>` : ""}`;
+    // largeurs posées via le DOM (les attributs style sont bloqués par la politique de sécurité)
+    $$(".pdash__split i", statsEl).forEach((el) => el.style.setProperty("--w", `${el.dataset.w}%`));
   }
-  const linksEl = $("#pitch-links");
-  if (linksEl && P.links) {
-    linksEl.innerHTML = P.links.filter((l) => safeUrl(l.url)).map((l) => `<a class="pchip" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join("");
-  }
+  // compteurs qui montent quand la diapo du créateur s'affiche
+  const runCounters = (slide) => {
+    $$("[data-count]", slide).forEach((el) => {
+      if (el.dataset.done || reduced) return;
+      el.dataset.done = "1";
+      const target = Number(el.dataset.count), ref = el.dataset.ref, t0 = performance.now(), dur = 1600;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+        el.textContent = p < 1 ? fmt(target * e, ref) : ref;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  };
   // contact du studio
   $$("[data-mailto]").forEach((a) => { if (D.email) a.href = `mailto:${D.email}?subject=${encodeURIComponent("Campagne avec Yahya")}`; });
   $$("[data-insta]").forEach((a) => { if (D.instagram) a.href = `https://www.instagram.com/${encodeURIComponent(D.instagram)}/`; });
@@ -62,6 +98,7 @@
     cur = i;
     slides.forEach((s, k) => { s.classList.toggle("is-active", k === i); playSlide(s, k === i); });
     slides[i].classList.add("is-in");
+    runCounters(slides[i]);
     dotBtns.forEach((b, k) => b.classList.toggle("is-on", k === i));
     $("[data-cur]").textContent = pad(i + 1);
     $("[data-progress]").style.transform = `scaleX(${(i + 1) / slides.length})`;
