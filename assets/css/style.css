@@ -1306,3 +1306,62 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .pdash__card { gap: 12px; padding: 14px 16px; }
   .pdash__m strong { font-size: 34px; }
 }
+
+/* Pitch : total + vues mensuelles */
+.pdash__totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 28px; }
+.pdash__totals > div { display: grid; gap: 6px; }
+.pdash__totals > div + div { padding-left: 28px; border-left: 1px solid rgba(0,0,0,.14); }
+@media (max-width: 767px) { .pdash__totals > div + div { padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px solid rgba(0,0,0,.14); } }
+.pdash__total > div.pdash__totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: start; }
+
+/* ==========================================================================
+   Présentation parfums (parfums/index.html)
+   ========================================================================== */
+/* Chaque parfum a une histoire */
+.pstories { display: flex; gap: 16px; margin-top: clamp(22px, 3.5vh, 40px); }
+.pstory { position: relative; flex: 0 0 auto; height: min(58vh, 620px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--radius-card); background: #111; color: #fff; text-align: left; cursor: pointer; }
+.pstory video { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.pstory:hover video { transform: scale(1.04); }
+.pstory::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.2) 45%, transparent 60%), linear-gradient(to bottom, rgba(0,0,0,.45), transparent 22%); }
+.pstory__n { position: absolute; top: 14px; left: 16px; z-index: 1; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.8); }
+.pstory__cap { position: absolute; left: 16px; right: 16px; bottom: 18px; z-index: 1; display: grid; gap: 4px; }
+.pstory__cap small { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.pstory__cap b { font-size: clamp(24px, 2.2vw, 34px); font-weight: 600; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+.pstory__cap em { font-style: normal; font-size: 15px; line-height: 1.35; color: rgba(255,255,255,.85); }
+.pstory .preel__play { opacity: 0; transition: opacity .4s, transform .4s var(--ease); }
+.pstory:hover .preel__play, .pstory:focus-visible .preel__play { opacity: 1; }
+
+/* Du shooting au film */
+.pprocess { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: clamp(20px, 3vh, 36px); padding: 0; list-style: none; }
+.pprocess li { display: grid; gap: 6px; align-content: start; }
+.pprocess video { width: 100%; height: min(36vh, 360px); margin-bottom: 8px; object-fit: cover; border-radius: var(--radius-card); background: #111; }
+.pprocess span { font-size: 11px; font-weight: 600; color: var(--ink-mute); }
+.pprocess b { font-size: 18px; font-weight: 600; }
+.pprocess small { color: var(--ink-soft); font-size: 14px; line-height: 1.45; }
+
+/* Les shootings : mosaïque */
+.pgal { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, min(30vh, 300px)); gap: 12px; margin-top: clamp(20px, 3.5vh, 40px); }
+.pgal figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-card); background: #111; }
+.pgal figure:nth-child(1), .pgal figure:nth-child(4) { grid-row: span 2; }
+.pgal img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 1.8s var(--ease); }
+.slide.is-active .pgal img { transform: none; }
+.pgal figure:hover img { transform: scale(1.04); }
+.pgal figcaption { position: absolute; left: 12px; bottom: 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+
+/* Dernière diapo : contact + pellicule */
+.slide--contact .pctas { margin-top: 24px; }
+
+@media (max-width: 900px) {
+  .pprocess { grid-template-columns: repeat(2, 1fr); }
+  .pprocess video { height: 24vh; }
+  .pgal { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 22vh); }
+  .pgal figure:nth-child(4) { grid-row: span 1; }
+}
+@media (max-width: 767px) {
+  .pstories { gap: 8px; }
+  .pstory { width: calc((100% - 16px) / 3); height: auto; }
+  .pstory__cap { left: 8px; right: 8px; bottom: 10px; }
+  .pstory__cap b { font-size: 15px; }
+  .pstory__cap em { font-size: 11px; }
+  .pstory__cap small { display: none; }
+}

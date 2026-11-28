@@ -42,7 +42,10 @@
         </a>`).join("")}
       </div>
       <div class="pdash__total">
-        <div><strong>${esc(P.total ? P.total.value : "")}</strong><small>${esc(P.total ? P.total.label : "")}</small></div>
+        <div class="pdash__totals">
+          <div><strong>${esc(P.total ? P.total.value : "")}</strong><small>${esc(P.total ? P.total.label : "")}</small></div>
+          ${P.monthlyViews && P.monthlyViews.value ? `<div><strong data-count="${Number(P.monthlyViews.n) || 0}" data-ref="${esc(P.monthlyViews.value)}">${esc(P.monthlyViews.value)}</strong><small>${esc(P.monthlyViews.label)}</small></div>` : ""}
+        </div>
         <div class="pdash__split" aria-hidden="true">${P.platforms.map((p, k) => `<i data-w="${((subs[k] / sum) * 100).toFixed(1)}"></i>`).join("")}</div>
         <div class="pdash__legend">${P.platforms.map((p, k) => `<span><i></i>${esc(p.name)} ${Math.round((subs[k] / sum) * 100)} %</span>`).join("")}</div>
       </div>
@@ -169,7 +172,7 @@
     player.hidden = true; document.body.classList.remove("is-playing");
     if (lastFocus) lastFocus.focus();
   };
-  $$(".preel").forEach((b) => b.addEventListener("click", () => {
+  $$(".preel, .pstory").forEach((b) => b.addEventListener("click", () => {
     const src = safeVideo(b.dataset.full);
     if (!src) return;
     lastFocus = b;

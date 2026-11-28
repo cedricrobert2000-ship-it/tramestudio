@@ -58,6 +58,7 @@ window.TRAME = {
         metrics: [{ n: 58900, value: "58,9K", label: "abonnés" }, { n: 6700000, value: "6,7M", label: "j'aime" }] },
     ],
     total: { value: "118K+", label: "personnes touchées sur les deux réseaux" },
+    monthlyViews: { n: 8000000, value: "8M", label: "vues par mois sur Instagram et TikTok" },
     avgViews: "",   // ex. "25K" : vues moyennes par reel (statistiques à demander à Yahya)
   },
 
