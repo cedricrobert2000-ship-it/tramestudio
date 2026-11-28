@@ -1365,3 +1365,12 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .pstory__cap em { font-size: 11px; }
   .pstory__cap small { display: none; }
 }
+
+/* Présentation parfums : titres et médias ajustés pour tenir dans l écran */
+.slide:has(.pstories, .pprocess, .pgal) .ph2 { font-size: clamp(30px, 3.5vw, 54px); }
+.slide:has(.pstories, .pprocess, .pgal) .plead { margin-top: 12px; font-size: 16px; }
+.pstory { height: min(54vh, 600px); }
+.pprocess video { height: min(32vh, 340px); }
+.pgal { grid-template-rows: repeat(2, min(27vh, 280px)); }
+@media (max-width: 767px) { .pstory { height: auto; } .pprocess video { height: 24vh; } .pgal { grid-template-rows: repeat(4, 22vh); } }
+@media (min-width: 768px) and (max-height: 800px) { .slide { padding-top: 84px; padding-bottom: 64px; } .pstory { height: 50vh; } .pprocess video { height: 26vh; } .pgal { grid-template-rows: repeat(2, 24vh); } .slide:has(.pstories, .pprocess, .pgal) .ph2 { font-size: clamp(28px, 3vw, 44px); } .pk { margin-bottom: 10px; } }
