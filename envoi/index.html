@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' API_ORIGIN; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Envoi de fichiers — Trame Studio</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129">
+</head>
+<body class="xfer-page">
+  <header class="xbar">
+    <a class="xbar__logo" href="index.html" aria-label="Trame Studio">T.</a>
+    <span class="xbar__title">Envoi de fichiers</span>
+    <button class="xbar__out" type="button" data-logout hidden>Se déconnecter</button>
+  </header>
+
+  <main class="xwrap">
+    <!-- Connexion -->
+    <section class="xcard xlogin" data-view="login">
+      <p class="pk">Espace privé</p>
+      <h1 class="xh1">Envoyer <span class="soft">des fichiers.</span></h1>
+      <form class="xform" data-login>
+        <label class="cfield"><span>Mot de passe</span><input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Se connecter →</button>
+        <p class="xmsg" data-login-msg role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Tableau de bord -->
+    <div data-view="app" hidden>
+      <section class="xcard">
+        <p class="pk">Nouvel envoi</p>
+        <h1 class="xh1">Déposez vos fichiers, <span class="soft">on s'occupe du reste.</span></h1>
+        <form class="xform" data-new>
+          <div class="xrow">
+            <label class="cfield"><span>Titre de l'envoi</span><input name="title" maxlength="120" placeholder="Ex. Mariage Léa &amp; Tom — galerie" required></label>
+            <label class="cfield"><span>Disponible pendant</span>
+              <select name="days">
+                <option value="7">7 jours</option>
+                <option value="14">14 jours</option>
+                <option value="30" selected>30 jours</option>
+                <option value="90">90 jours</option>
+                <option value="0">Sans limite</option>
+              </select>
+            </label>
+          </div>
+          <label class="cfield"><span>Message pour le client (facultatif)</span><textarea name="message" rows="3" maxlength="2000" placeholder="Merci pour votre confiance ! Voici vos images…"></textarea></label>
+
+          <div class="xdrop" data-drop tabindex="0" role="button" aria-label="Ajouter des fichiers">
+            <input type="file" multiple hidden data-input>
+            <input type="file" multiple hidden webkitdirectory data-input-dir>
+            <strong>Glissez vos fichiers ici</strong>
+            <span>ou <u data-pick>choisissez des fichiers</u> · <u data-pick-dir>un dossier</u></span>
+          </div>
+          <ul class="xfiles" data-files></ul>
+          <p class="xtotal" data-total></p>
+
+          <label class="xcheck"><input type="checkbox" name="zip" checked> <span>Regrouper en un seul fichier .zip <small>(plus simple pour le client · jusqu'à 3,9 Go)</small></span></label>
+
+          <button class="btn" type="submit" data-send disabled>Envoyer →</button>
+        </form>
+
+        <!-- Progression -->
+        <div class="xprogress" data-progress hidden>
+          <div class="xprogress__top"><strong data-pct>0 %</strong><span data-speed></span></div>
+          <div class="xprogress__bar"><i data-bar></i></div>
+          <p class="xmsg" data-step></p>
+        </div>
+
+        <!-- Lien prêt -->
+        <div class="xdone" data-done hidden>
+          <p class="pk">C'est envoyé</p>
+          <h2 class="xh2">Votre lien est prêt.</h2>
+          <div class="xlink"><input readonly data-link aria-label="Lien de téléchargement"><button class="btn" type="button" data-copy>Copier</button></div>
+          <div class="pctas">
+            <a class="pchip" data-open target="_blank" rel="noopener">Ouvrir la page ↗</a>
+            <a class="pchip" data-mail>Envoyer par e-mail</a>
+            <button class="pchip" type="button" data-again>Nouvel envoi</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="xcard">
+        <div class="xhead"><div><p class="pk">Historique</p><h2 class="xh2">Vos envois</h2></div><button class="pchip" type="button" data-refresh>Actualiser</button></div>
+        <ul class="xlist" data-list></ul>
+      </section>
+    </div>
+
+    <p class="xmsg xmsg--center" data-noapi hidden>Le serveur d'envoi n'est pas encore configuré.</p>
+  </main>
+
+  <script src="assets/js/envoi-config.js?v=20261129"></script>
+  <script src="assets/vendor/fflate.min.js"></script>
+  <script src="assets/js/envoi.js?v=20261129"></script>
+</body>
+</html>

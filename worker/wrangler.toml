@@ -1,0 +1,20 @@
+# Serveur d'envoi de fichiers Trame Studio (Cloudflare Worker + stockage R2)
+name = "trame-envoi"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Stockage des fichiers
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "trame-envoi"
+
+# Sites autorisés à utiliser le serveur
+[vars]
+ALLOWED_ORIGINS = "https://trameraw.com,https://www.trameraw.com"
+
+# Suppression automatique des envois expirés, chaque nuit
+[triggers]
+crons = ["17 3 * * *"]
+
+# Mot de passe administrateur : défini comme secret (jamais dans ce fichier)
+#   ADMIN_PASSWORD
