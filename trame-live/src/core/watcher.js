@@ -14,7 +14,7 @@ const { Session } = require("./session");
 const JPEG_EXT = new Set([".jpg", ".jpeg"]);
 const OTHER_EXT = new Set([".png", ".tif", ".tiff"]);
 const RAW_EXT = new Set([".arw"]);
-const RAW_WAIT_MS = 900;            // délai d'attente du JPEG jumeau quand le RAW arrive en premier
+const RAW_WAIT_MS = 700;            // délai d'attente du JPEG jumeau quand le RAW arrive en premier
 
 const kindOf = (file) => {
   const ext = path.extname(file).toLowerCase();

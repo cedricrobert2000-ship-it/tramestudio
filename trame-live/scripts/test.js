@@ -71,18 +71,18 @@ function sse(port, headers = {}) {
   const sim = (extra) => execFileSync(process.execPath, [path.join(__dirname, "simulate.js"), folder, "--intervalle", "0", ...extra], { stdio: "ignore" });
 
   // JPEG seul
-  let t0 = Date.now();
+  // délai mesuré à partir de l'écriture du fichier (comme lorsqu'Imaging Edge l'enregistre)
+  const written = (name) => fs.statSync(path.join(folder, name)).mtimeMs;
   sim(["--nombre", "1", "--mode", "jpeg"]);
   let ev = await client.wait((e) => e.type === "add" && e.data.name === "DSC00002");
   ok(!!ev, "JPEG détecté et poussé aux écrans");
-  if (ev) ok(ev.at - t0 < 2000, `délai fichier → écran : ${ev.at - t0} ms (objectif < 2 s)`);
+  if (ev) { const d = Math.round(ev.at - written("DSC00002.JPG")); ok(d < 2000, `délai fichier → écran : ${d} ms (objectif < 2 s)`); }
 
   // RAW seul (.ARW sans JPEG) : aperçu embarqué
-  t0 = Date.now();
   sim(["--nombre", "1", "--mode", "raw"]);
   ev = await client.wait((e) => e.type === "add" && e.data.name === "DSC00003");
   ok(!!ev && ev.data.raw === true, "RAW seul : aperçu extrait du .ARW");
-  if (ev) ok(ev.at - t0 < 2500, `délai RAW seul : ${ev.at - t0} ms`);
+  if (ev) { const d = Math.round(ev.at - written("DSC00003.ARW")); ok(d < 2500, `délai RAW seul : ${d} ms (dont ${700} ms d'attente d'un éventuel JPEG)`); }
 
   // RAW + JPEG : une seule photo, aperçu depuis le JPEG
   sim(["--nombre", "1", "--mode", "raw+jpeg"]);
