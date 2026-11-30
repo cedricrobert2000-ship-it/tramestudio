@@ -29,27 +29,26 @@
     if (!res.ok) return state("Fichiers introuvables.", data.error || "Cet envoi n'existe pas ou a été supprimé.");
 
     const url = (f, inline) => `${API}/api/t/${id}/f/${f.id}${inline ? "?inline=1" : ""}`;
-    const imgs = data.files.filter((f) => /^image\/(jpe?g|png|webp|gif|avif)$/.test(f.type) && f.size < 25 * 1024 * 1024).slice(0, 12);
+    const imgs = data.files.filter((f) => /^image\/(jpe?g|png|webp|gif|avif)$/.test(f.type) && f.size < 25 * 1024 * 1024).slice(0, 6);
+    // fond : première photo de l'envoi, sinon fond noir
+    if (imgs.length) {
+      const bg = $(".xbg img");
+      bg.addEventListener("load", () => document.body.classList.add("has-bg"), { once: true });
+      bg.src = url(imgs[0], true);
+    }
     document.title = `${data.title} — Trame Studio`;
     box.innerHTML = `
       <p class="pk">Vos fichiers sont prêts</p>
       <h1 class="xh1">${esc(data.title)}</h1>
-      ${data.message ? `<p class="plead xdl__msg">${esc(data.message).replace(/\n/g, "<br>")}</p>` : ""}
-      <div class="xdl__meta">
-        <span><b>${data.files.length}</b> fichier${data.files.length > 1 ? "s" : ""}</span>
-        <span><b>${fmtSize(data.size)}</b> au total</span>
-        <span>${data.expires ? `Disponible jusqu'au <b>${fmtDate(data.expires)}</b>` : "Disponible <b>sans limite de durée</b>"}</span>
-      </div>
-      ${imgs.length ? `<div class="xdl__grid">${imgs.map((f) => `<a href="${esc(url(f))}"><img src="${esc(url(f, true))}" alt="${esc(f.name)}" loading="lazy"></a>`).join("")}</div>` : ""}
-      <div class="pctas xdl__all">
-        ${data.files.length === 1
-          ? `<a class="btn" href="${esc(url(data.files[0]))}">Télécharger · ${fmtSize(data.size)} ↓</a>`
-          : `<button class="btn" type="button" data-all>Tout télécharger · ${fmtSize(data.size)} ↓</button>`}
-      </div>
-      <ul class="xfiles xfiles--dl">${data.files.map((f) => `
-        <li><span class="xfiles__k">${kind(f)}</span><span>${esc(f.name)}</span><small>${fmtSize(f.size)}</small><a class="pchip" href="${esc(url(f))}" aria-label="Télécharger ${esc(f.name)}">↓</a></li>`).join("")}
-      </ul>
-      <p class="xdl__note">Fichiers envoyés par <a href="index.html">Trame Studio</a>. Pensez à les enregistrer avant la date d'expiration.</p>`;
+      ${data.message ? `<p class="xdl__msg">${esc(data.message)}</p>` : ""}
+      <p class="xdl__meta">${data.files.length} fichier${data.files.length > 1 ? "s" : ""} · ${fmtSize(data.size)} · ${data.expires ? `jusqu'au ${fmtDate(data.expires)}` : "sans limite"}</p>
+      ${imgs.length > 1 ? `<div class="xdl__grid">${imgs.map((f) => `<a href="${esc(url(f))}" aria-label="Télécharger ${esc(f.name)}"><img src="${esc(url(f, true))}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
+      ${data.files.length === 1
+        ? `<a class="btn xdl__btn" href="${esc(url(data.files[0]))}">Télécharger ↓</a>`
+        : `<button class="btn xdl__btn" type="button" data-all>Tout télécharger ↓</button>`}
+      ${data.files.length > 1 ? `<ul class="xfiles xfiles--dl">${data.files.map((f) => `
+        <li><span>${esc(f.name)}</span><small>${fmtSize(f.size)}</small><a class="pchip" href="${esc(url(f))}" aria-label="Télécharger ${esc(f.name)}">↓</a></li>`).join("")}
+      </ul>` : `<p class="xdl__file">${esc(data.files[0].name)} · ${fmtSize(data.files[0].size)}</p>`}`;
 
     const all = $("[data-all]");
     if (all) all.addEventListener("click", async () => {
@@ -61,10 +60,7 @@
         await new Promise((r) => setTimeout(r, 1200));
       }
       all.textContent = "Téléchargements lancés ✓";
-      const note = document.createElement("p");
-      note.className = "xdl__note";
-      note.textContent = "Si votre navigateur demande l'autorisation de télécharger plusieurs fichiers, acceptez-la.";
-      all.after(note);
+      all.title = "Si votre navigateur demande l'autorisation de télécharger plusieurs fichiers, acceptez-la.";
     });
   }).catch(() => state("Connexion impossible.", "Vérifiez votre connexion Internet puis rechargez la page."));
 })();

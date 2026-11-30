@@ -38,7 +38,14 @@
   };
 
   /* ---------- Connexion ---------- */
-  const show = (v) => { $("[data-view=login]").hidden = v !== "login"; $("[data-view=app]").hidden = v !== "app"; $("[data-logout]").hidden = v !== "app"; };
+  const show = (v) => { $("[data-view=login]").hidden = v !== "login"; $("[data-view=app]").hidden = v !== "app"; $("[data-logout]").hidden = v !== "app"; $("[data-tabs]").hidden = v !== "app"; };
+  // mobile : onglets Envoyer / Historique (sur ordinateur, les deux panneaux sont côte à côte)
+  const tab = (name) => {
+    $$("[data-tab]").forEach((b) => b.classList.toggle("is-on", b.dataset.tab === name));
+    $$("[data-pane]").forEach((p) => p.classList.toggle("is-tab", p.dataset.pane === name));
+  };
+  $$("[data-tab]").forEach((b) => b.addEventListener("click", () => tab(b.dataset.tab)));
+  tab("new");
   const logout = () => { token = ""; try { sessionStorage.removeItem(KEY); } catch {} show("login"); };
   $("[data-logout]").addEventListener("click", logout);
   $("[data-login]").addEventListener("submit", async (e) => {
@@ -59,7 +66,7 @@
   const renderFiles = () => {
     $("[data-files]").innerHTML = files.map((f, i) => `<li><span>${esc(f.path)}</span><small>${fmtSize(f.file.size)}</small><button type="button" data-rm="${i}" aria-label="Retirer ${esc(f.path)}">✕</button></li>`).join("");
     const total = files.reduce((s, f) => s + f.file.size, 0);
-    $("[data-total]").textContent = files.length ? `${files.length} fichier${files.length > 1 ? "s" : ""} · ${fmtSize(total)}` : "";
+    $("[data-total]").textContent = files.length ? `${files.length} · ${fmtSize(total)}` : "";
     const zip = form.elements.zip;
     zip.disabled = files.length < 2 || total > ZIP_MAX;
     if (zip.disabled) zip.checked = false; else if (!zip.dataset.touched) zip.checked = true;
@@ -260,12 +267,12 @@
       ul.innerHTML = list.map((t) => {
         const state = t.status !== "ready" ? ["Incomplet", "is-warn"] : t.expired ? ["Expiré", "is-off"] : ["En ligne", "is-on"];
         return `<li>
-          <div class="xlist__main"><b>${esc(t.title)}</b><small>${fmtDate(t.created)} · ${t.files.length} fichier${t.files.length > 1 ? "s" : ""} · ${fmtSize(t.size)} · ${t.expires ? `jusqu'au ${fmtDate(t.expires)}` : "sans limite"}</small></div>
+          <div class="xlist__main"><b>${esc(t.title)}</b><small>${fmtSize(t.size)} · ${t.expires ? `→ ${new Date(t.expires).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}` : "sans limite"}</small></div>
           <span class="xbadge ${state[1]}">${state[0]}</span>
-          <span class="xlist__dl">${t.downloads} téléch.</span>
+          <span class="xlist__dl" title="Téléchargements">↓ ${t.downloads}</span>
           <div class="xlist__act">
-            ${t.status === "ready" ? `<button class="pchip" type="button" data-copy-id="${esc(t.id)}">Copier le lien</button><a class="pchip" href="${esc(shareUrl(t.id))}" target="_blank" rel="noopener">Ouvrir ↗</a>` : ""}
-            <button class="pchip pchip--danger" type="button" data-del="${esc(t.id)}" data-title="${esc(t.title)}">Supprimer</button>
+            ${t.status === "ready" ? `<button class="pchip" type="button" data-copy-id="${esc(t.id)}">Copier</button><a class="pchip" href="${esc(shareUrl(t.id))}" target="_blank" rel="noopener">↗</a>` : ""}
+            <button class="pchip pchip--danger" type="button" data-del="${esc(t.id)}" data-title="${esc(t.title)}" aria-label="Supprimer">✕</button>
           </div>
         </li>`;
       }).join("");
