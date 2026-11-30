@@ -7,6 +7,7 @@ compatibility_date = "2026-11-01"
 [[r2_buckets]]
 binding = "BUCKET"
 bucket_name = "trame-envoi"
+jurisdiction = "eu"
 
 # Sites autorisés à utiliser le serveur
 [vars]
