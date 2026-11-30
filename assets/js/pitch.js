@@ -122,7 +122,7 @@
     const down = e.deltaY > 0;
     // diapo plus haute que l'écran (mobile, petits écrans) : on la laisse défiler d'abord
     const canScroll = down ? s.scrollTop + s.clientHeight < s.scrollHeight - 2 : s.scrollTop > 2;
-    if (s.scrollHeight > s.clientHeight + 2 && canScroll) return;
+    if (innerWidth < 768 && s.scrollHeight > s.clientHeight + 2 && canScroll) return;   // mobile uniquement
     e.preventDefault();
     const now = Date.now();
     if (now < lock || Math.abs(e.deltaY) < 4) return;

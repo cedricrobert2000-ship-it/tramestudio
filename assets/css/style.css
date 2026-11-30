@@ -1554,3 +1554,37 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .xdl__grid { grid-template-columns: repeat(3, 1fr); }
   .xdl__grid a:nth-child(n+4) { display: none; }
 }
+
+/* Pitch : aucune barre de défilement verticale sur ordinateur, tout tient dans l écran */
+.slide--film { overflow: hidden; }
+@media (min-width: 768px) {
+  .slide { overflow: hidden; }
+  .slide__in { max-height: 100%; }
+}
+@media (min-width: 768px) and (max-height: 1000px) {
+  .slide { padding-top: 84px; padding-bottom: 70px; }
+  .pk { margin-bottom: 12px; }
+  .ph2 { font-size: clamp(30px, 3.6vw, 56px); }
+  .plead { margin-top: 14px; font-size: clamp(15px, 1.25vw, 18px); }
+  .pgrid { margin-top: 24px; gap: 12px; }
+  .pcard { padding: 18px 20px; gap: 8px; }
+  .preel { max-height: 50vh; }
+  .pwhy { margin-top: 26px; gap: 18px 40px; }
+  .ptimeline { margin-top: 32px; }
+  .ptitle--md { font-size: clamp(48px, 6vw, 96px); }
+  .pcreator { padding-top: 76px; padding-bottom: 64px; }
+  .pdash { margin-top: 16px; gap: 8px; }
+  .pdash__cards { gap: 8px; }
+  .pdash__card { padding: 14px 16px; gap: 12px; }
+  .pdash__m strong { font-size: clamp(32px, 3vw, 48px); }
+  .pdash__total { padding: 14px 16px; gap: 10px; }
+  .pdash__total strong { font-size: clamp(28px, 2.6vw, 40px); }
+}
+@media (min-width: 768px) and (max-height: 800px) {
+  .ph2 { font-size: clamp(26px, 3vw, 44px); }
+  .preel { max-height: 46vh; }
+  .pstory { height: 48vh; }
+  .pcreator__txt .plead { display: none; }
+  .poffer__list small { display: none; }
+  .pwhy small { font-size: 13px; }
+}
