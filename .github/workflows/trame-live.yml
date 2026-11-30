@@ -21,7 +21,12 @@ jobs:
         with: { node-version: 20, cache: npm, cache-dependency-path: trame-live/package-lock.json }
       - run: npm ci
       # binaires de sharp pour les Mac Intel, en plus d'Apple Silicon
-      - run: npm install --no-save --os=darwin --cpu=x64 @img/sharp-darwin-x64 @img/sharp-libvips-darwin-x64
+      - name: sharp pour Mac Intel
+        run: |
+          V=$(node -p "require('./node_modules/sharp/package.json').optionalDependencies['@img/sharp-darwin-x64']")
+          L=$(node -p "require('./node_modules/sharp/package.json').optionalDependencies['@img/sharp-libvips-darwin-x64']")
+          npm install --no-save --force "@img/sharp-darwin-x64@$V" "@img/sharp-libvips-darwin-x64@$L"
+          ls node_modules/@img
       - run: npm test
       - run: npm run build:mac
       - uses: actions/upload-artifact@v4
