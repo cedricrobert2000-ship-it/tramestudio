@@ -1,0 +1,57 @@
+/* Fenêtre de contrôle de Trame Live */
+@font-face { font-family: "Switzer"; src: url("../../web/fonts/switzer-400.woff2") format("woff2"); font-weight: 300 400; }
+@font-face { font-family: "Switzer"; src: url("../../web/fonts/switzer-500.woff2") format("woff2"); font-weight: 500 700; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: #f2f2f2; }
+body { display: flex; flex-direction: column; font-family: "Switzer", "Helvetica Neue", Arial, sans-serif; font-size: 13px; -webkit-font-smoothing: antialiased; user-select: none; }
+button, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.top { display: flex; align-items: center; gap: 10px; padding: 18px 22px 10px; -webkit-app-region: drag; }
+body.mac .top { padding-top: 40px; }
+.top button, .top select { -webkit-app-region: no-drag; }
+.logo { width: 18px; height: 16px; background: #f2f2f2; -webkit-mask: url("../../../theme/logo.svg") center / contain no-repeat; }
+.name { font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.status { display: flex; align-items: center; gap: 6px; margin-left: auto; color: #8a8a8a; font-size: 12px; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: #e0a000; }
+.status.is-ok i { background: #2fbf71; }
+
+main { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px 22px; overflow-y: auto; }
+.qr { display: grid; justify-items: center; gap: 10px; }
+.qr img { width: 200px; height: 200px; padding: 10px; border-radius: 14px; background: #fff; image-rendering: pixelated; }
+.hint { margin: 0; color: #8a8a8a; font-size: 12px; text-align: center; line-height: 1.5; }
+
+.url { display: grid; gap: 6px; justify-items: center; }
+.url__value { padding: 6px 10px; border: 0; border-radius: 8px; background: none; font-size: 20px; font-weight: 500; letter-spacing: -.01em; cursor: pointer; }
+.url__value:hover { background: #141414; }
+.url__value.is-copied::after { content: " ✓"; color: #2fbf71; }
+.url select { padding: 4px 8px; border: 1px solid #2a2a2a; border-radius: 6px; background: #0d0d0d; color: #8a8a8a; font-size: 11px; }
+
+.row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid #1c1c1c; border-bottom: 1px solid #1c1c1c; }
+.switch { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.switch input { display: none; }
+.switch span { position: relative; width: 34px; height: 20px; border-radius: 999px; background: #2a2a2a; transition: background .2s; }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #f2f2f2; transition: transform .2s; }
+.switch input:checked + span { background: #f2f2f2; }
+.switch input:checked + span::after { transform: translateX(14px); background: #000; }
+.pin__code { font-size: 22px; font-weight: 500; letter-spacing: .3em; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.stats b { display: block; font-size: 24px; font-weight: 500; }
+.stats span { color: #8a8a8a; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+
+.folder { display: grid; gap: 4px; }
+.label { color: #8a8a8a; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.folder__path { overflow: hidden; padding: 0; border: 0; background: none; text-align: left; text-overflow: ellipsis; white-space: nowrap; direction: rtl; cursor: pointer; }
+.folder__path:hover { text-decoration: underline; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { padding: 11px 10px; border: 1px solid #2a2a2a; border-radius: 10px; background: #0d0d0d; cursor: pointer; transition: background .2s, border-color .2s; }
+.btn:hover { background: #161616; border-color: #3a3a3a; }
+.btn--main { grid-column: 1 / -1; border-color: #f2f2f2; background: #f2f2f2; color: #000; font-weight: 500; }
+.btn--main:hover { background: #fff; }
+.tip { margin: 0; color: #8a8a8a; font-size: 11px; line-height: 1.5; }
+
+.foot { display: flex; justify-content: space-between; padding: 12px 22px 16px; border-top: 1px solid #141414; }
+.foot button { padding: 0; border: 0; background: none; color: #8a8a8a; font-size: 12px; cursor: pointer; }
+.foot button:hover { color: #f2f2f2; }

@@ -1,0 +1,94 @@
+{
+  "name": "trame-live",
+  "productName": "Trame Live",
+  "version": "1.0.0",
+  "description": "Affichage en direct des photos d'un shooting sur tous les écrans du studio, en réseau local.",
+  "main": "src/main/main.js",
+  "author": "Trame Studio",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "serveur": "node scripts/dev-server.js",
+    "simulation": "node scripts/simulate.js",
+    "test": "node scripts/test.js",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "icones": "node scripts/make-icons.js"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "exiftool-vendored": "^28.8.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.trameraw.live",
+    "productName": "Trame Live",
+    "copyright": "© Trame Studio",
+    "files": [
+      "src/**/*",
+      "theme/**/*",
+      "build/icon.png",
+      "build/tray*.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sharp/**/*",
+      "node_modules/@img/**/*",
+      "node_modules/exiftool-vendored/**/*",
+      "node_modules/exiftool-vendored.pl/**/*",
+      "node_modules/exiftool-vendored.exe/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.photography",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Trame Live affiche vos photos sur les écrans du studio connectés au même réseau."
+      },
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "Trame Live"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": false,
+      "include": "build/installer.nsh",
+      "shortcutName": "Trame Live",
+      "createDesktopShortcut": true
+    },
+    "publish": null
+  }
+}

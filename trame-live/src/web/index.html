@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Trame Live</title>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body data-mode="live">
+
+  <!-- Barre du haut (se masque toute seule en mode Live) -->
+  <header class="bar">
+    <div class="bar__brand"><span class="logo" aria-hidden="true"></span><span class="bar__studio" data-studio>Trame</span></div>
+    <nav class="seg" aria-label="Affichage">
+      <button type="button" data-mode-btn="live" class="is-on">Live</button>
+      <button type="button" data-mode-btn="grid">Galerie</button>
+    </nav>
+    <div class="bar__right">
+      <span class="stat" title="Photos de la session"><b data-count>0</b> photos</span>
+      <button type="button" class="stat stat--fav" data-filter-fav title="Afficher les favoris"><span class="heart" aria-hidden="true"></span><b data-favcount>0</b></button>
+      <span class="conn" data-conn title="Connexion"><i></i><span data-conn-label>Connexion…</span></span>
+      <button type="button" class="icon" data-fullscreen title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <a class="icon" href="/api/favoris.txt" download title="Exporter la liste des favoris" aria-label="Exporter les favoris"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+    </div>
+  </header>
+
+  <!-- Mode Live : dernière photo en plein écran -->
+  <main class="live" data-live>
+    <img class="live__img" alt="" data-layer="a">
+    <img class="live__img" alt="" data-layer="b">
+    <div class="live__empty" data-empty>
+      <span class="logo logo--big" aria-hidden="true"></span>
+      <p>En attente de la première photo…</p>
+    </div>
+    <div class="live__info" data-live-info></div>
+    <button type="button" class="fav fav--live" data-live-fav aria-label="Ajouter aux favoris"><span class="heart"></span></button>
+  </main>
+
+  <!-- Mode Galerie -->
+  <main class="grid" data-grid hidden>
+    <p class="grid__empty" data-grid-empty>Aucune photo pour le moment.</p>
+    <div class="grid__list" data-grid-list></div>
+  </main>
+
+  <!-- Vue agrandie -->
+  <div class="lb" data-lb hidden role="dialog" aria-modal="true" aria-label="Photo">
+    <img class="lb__img" alt="" data-lb-img>
+    <button type="button" class="lb__btn lb__close" data-lb-close aria-label="Fermer">✕</button>
+    <button type="button" class="lb__btn lb__prev" data-lb-prev aria-label="Photo précédente">‹</button>
+    <button type="button" class="lb__btn lb__next" data-lb-next aria-label="Photo suivante">›</button>
+    <div class="lb__foot"><span data-lb-info></span><button type="button" class="fav" data-lb-fav aria-label="Favori"><span class="heart"></span></button></div>
+  </div>
+
+  <!-- Code PIN -->
+  <div class="pin" data-pin hidden>
+    <form class="pin__box" data-pin-form>
+      <span class="logo logo--big" aria-hidden="true"></span>
+      <p>Code de la session</p>
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" data-pin-input aria-label="Code PIN">
+      <small data-pin-msg></small>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

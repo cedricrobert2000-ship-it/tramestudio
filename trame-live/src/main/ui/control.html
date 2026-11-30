@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'">
+  <title>Trame Live</title>
+  <link rel="stylesheet" href="control.css">
+</head>
+<body>
+  <header class="top">
+    <span class="logo" aria-hidden="true"></span>
+    <span class="name">Trame Live</span>
+    <span class="status" data-status><i></i><span data-status-label>Démarrage…</span></span>
+  </header>
+
+  <main>
+    <section class="qr">
+      <img alt="QR code de l'affichage" data-qr>
+      <p class="hint">Scannez avec un téléphone ou un iPad<br>connecté au même Wi-Fi</p>
+    </section>
+
+    <section class="url">
+      <button type="button" class="url__value" data-url title="Copier l'adresse">…</button>
+      <select data-address aria-label="Réseau" hidden></select>
+    </section>
+
+    <section class="row pin">
+      <label class="switch"><input type="checkbox" data-pin-toggle><span></span> Protéger par un code</label>
+      <b class="pin__code" data-pin hidden></b>
+    </section>
+
+    <section class="stats">
+      <div><b data-count>0</b><span>photos</span></div>
+      <div><b data-favs>0</b><span>favoris</span></div>
+      <div><b data-clients>0</b><span>écrans</span></div>
+    </section>
+
+    <section class="folder">
+      <span class="label">Dossier surveillé</span>
+      <button type="button" class="folder__path" data-folder title="Ouvrir le dossier">…</button>
+    </section>
+
+    <section class="actions">
+      <button type="button" class="btn btn--main" data-open>Ouvrir l'affichage</button>
+      <button type="button" class="btn" data-new>Nouvelle session</button>
+      <button type="button" class="btn" data-change>Changer de dossier</button>
+      <button type="button" class="btn" data-export>Exporter les favoris</button>
+    </section>
+
+    <p class="tip" data-tip></p>
+  </main>
+
+  <footer class="foot">
+    <button type="button" data-theme>Logo et couleurs</button>
+    <button type="button" data-quit>Quitter</button>
+  </footer>
+
+  <script src="control.js"></script>
+</body>
+</html>

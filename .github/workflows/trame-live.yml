@@ -1,0 +1,47 @@
+# Fabrique l'application Trame Live pour Mac (.dmg) et Windows (.exe).
+# Lancement : onglet Actions → « Trame Live – build » → Run workflow.
+name: Trame Live – build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["trame-live/**", ".github/workflows/trame-live.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: trame-live } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: trame-live/package-lock.json }
+      - run: npm ci
+      # binaires de sharp pour les Mac Intel, en plus d'Apple Silicon
+      - run: npm install --no-save --os=darwin --cpu=x64 @img/sharp-darwin-x64 @img/sharp-libvips-darwin-x64
+      - run: npm test
+      - run: npm run build:mac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Trame-Live-Mac
+          path: trame-live/dist/*.dmg
+          retention-days: 30
+
+  windows:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: trame-live } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: trame-live/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Trame-Live-Windows
+          path: trame-live/dist/*.exe
+          retention-days: 30

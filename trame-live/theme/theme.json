@@ -1,0 +1,11 @@
+{
+  "studio": "Trame",
+  "logo": "logo.svg",
+  "couleurs": {
+    "fond": "#000000",
+    "texte": "#f2f2f2",
+    "secondaire": "#8a8a8a",
+    "accent": "#ffffff",
+    "favori": "#ff3b4e"
+  }
+}
