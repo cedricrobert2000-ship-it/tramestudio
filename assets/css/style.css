@@ -1588,3 +1588,57 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .poffer__list small { display: none; }
   .pwhy small { font-size: 13px; }
 }
+
+/* ==========================================================================
+   Présentation parfum : storytelling + moodboard (diapo « Direction artistique »)
+   ========================================================================== */
+.pmood { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.pmood__steps { display: grid; gap: 0; margin: clamp(20px, 3vh, 32px) 0 0; padding: 0; list-style: none; }
+.pmood__steps li { display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pmood__steps li:last-child { border-bottom: 1px solid var(--line); }
+.pmood__steps span { grid-row: span 2; color: var(--ink-mute); font-size: 11px; font-weight: 600; padding-top: 3px; }
+.pmood__steps b { font-size: 16px; font-weight: 600; }
+.pmood__steps small { color: var(--ink-soft); font-size: 13px; }
+
+/* la planche : fond papier sombre, photogrammes cadrés comme un film */
+.mb { margin: 0; padding: clamp(14px, 1.6vw, 22px); border-radius: 6px; background: #0e0d0b; border: 1px solid rgba(232,213,178,.14); box-shadow: 0 40px 80px rgba(0,0,0,.6); }
+.mb__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; color: #e8d5b2; }
+.mb__head span { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.mb__head em { font-style: normal; font-size: 13px; color: rgba(232,213,178,.7); }
+.mb__grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, min(15.5vh, 170px)); gap: 8px; }
+.mb__frame { position: relative; overflow: hidden; border-radius: 2px; background: #000; }
+.mb__frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.92) contrast(1.03); }
+.mb__frame--wide { grid-column: span 2; }
+.mb__frame--wide img { object-position: 50% 35%; }
+.mb__frame--tall { grid-row: span 2; }
+.mb__frame::before, .mb__frame::after { content: ""; position: absolute; left: 0; right: 0; height: 9%; background: #000; z-index: 1; }
+.mb__frame::before { top: 0; }
+.mb__frame::after { bottom: 0; }
+.mb__frame span, .mb__frame i { position: absolute; z-index: 2; font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: rgba(255,255,255,.85); line-height: 1; }
+.mb__frame span { left: 8px; bottom: 2.5%; }
+.mb__frame i { right: 8px; top: 2.5%; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.6); }
+.mb__palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.mb__palette span { display: grid; gap: 3px; color: #e8d5b2; font-size: 11px; font-weight: 600; }
+.mb__palette b { display: block; height: 34px; border-radius: 2px; border: 1px solid rgba(255,255,255,.06); }
+.mb__palette span:nth-child(1) b { background: #e8d5b2; }
+.mb__palette span:nth-child(2) b { background: #d1b38c; }
+.mb__palette span:nth-child(3) b { background: #ad936d; }
+.mb__palette span:nth-child(4) b { background: #4e512d; }
+.mb__palette span:nth-child(5) b { background: #1b2418; }
+.mb__palette small { color: rgba(232,213,178,.5); font-size: 9px; font-weight: 500; letter-spacing: .04em; }
+.mb__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(232,213,178,.14); }
+.mb__foot p { margin: 0; color: #e8d5b2; font-size: clamp(14px, 1.2vw, 17px); font-style: italic; letter-spacing: -.01em; }
+.mb__foot ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.mb__foot li { padding: 4px 9px; border: 1px solid rgba(232,213,178,.25); border-radius: 999px; color: rgba(232,213,178,.8); font-size: 10px; letter-spacing: .04em; }
+@media (min-width: 768px) and (max-height: 800px) {
+  .pmood__steps small { display: none; }
+  .pmood__steps li { padding: 8px 0; }
+  .mb__grid { grid-template-rows: repeat(2, 14vh); }
+  .mb__palette b { height: 24px; }
+  .mb__foot ul { display: none; }
+}
+@media (max-width: 900px) {
+  .pmood { grid-template-columns: 1fr; gap: 24px; }
+  .mb__grid { grid-template-rows: repeat(2, 18vh); }
+  .mb__palette small { display: none; }
+}

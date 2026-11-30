@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/switzer-500.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130c">
 </head>
 <body class="pitch-page">
 
@@ -81,18 +81,44 @@
       </div>
     </section>
 
-    <!-- 03 · LA DIRECTION ARTISTIQUE : du shooting au film -->
-    <section class="slide" data-title="Le processus">
-      <div class="slide__in">
-        <p class="pk">02 · Direction artistique</p>
-        <h2 class="ph2">Du shooting au film. <span class="soft">Tout est fait maison.</span></h2>
-        <p class="plead">Une seule équipe, de l'idée à la publication : pas d'intermédiaire, une image cohérente du premier au dernier plan, et des contenus que votre marque peut réutiliser partout.</p>
-        <ol class="pprocess">
-          <li><video data-src="videos/process-da.mp4" poster="images/pitch/process-da.jpg" muted loop playsinline aria-hidden="true"></video><span>01</span><b>L'idée</b><small>On traduit l'âme de votre parfum en une histoire : un personnage, des lieux, une lumière.</small></li>
-          <li><video data-src="videos/process-shooting.mp4" poster="images/pitch/process-shooting.jpg" muted loop playsinline aria-hidden="true"></video><span>02</span><b>Le shooting</b><small>Des photos du flacon et de Yahya dignes d'une campagne, prêtes pour vos réseaux.</small></li>
-          <li><video data-src="videos/process-tournage.mp4" poster="images/pitch/process-tournage.jpg" muted loop playsinline aria-hidden="true"></video><span>03</span><b>Le tournage</b><small>Des plans cinéma, de jour comme de nuit, pensés pour le format vertical.</small></li>
-          <li><video data-src="videos/process-montage.mp4" poster="images/pitch/process-montage.jpg" muted loop playsinline aria-hidden="true"></video><span>04</span><b>Le film</b><small>Montage, étalonnage et son. Puis Yahya le publie devant sa communauté.</small></li>
-        </ol>
+    <!-- 03 · DIRECTION ARTISTIQUE : storytelling + moodboard (images fixes, sans animation) -->
+    <section class="slide slide--mood" data-title="Direction artistique">
+      <div class="slide__in pmood">
+        <div class="pmood__txt">
+          <p class="pk">02 · Direction artistique</p>
+          <h2 class="ph2">Tout commence <span class="soft">par une histoire.</span></h2>
+          <p class="plead">Avant de tourner, on écrit le parfum : un personnage, un lieu, une lumière, une émotion. Le moodboard fixe cet univers, et chaque photo, chaque plan en découle.</p>
+          <ol class="pmood__steps">
+            <li><span>01</span><b>L'histoire</b><small>Ce que le parfum raconte, en une phrase.</small></li>
+            <li><span>02</span><b>Le moodboard</b><small>Lumière, couleurs, matières, gestes.</small></li>
+            <li><span>03</span><b>Le tournage</b><small>Photo et film, le même jour.</small></li>
+            <li><span>04</span><b>Le film</b><small>Montage, étalonnage, son.</small></li>
+          </ol>
+        </div>
+
+        <figure class="mb" aria-label="Exemple de moodboard pour le film MYSLF">
+          <header class="mb__head">
+            <span>Moodboard · MYSLF</span>
+            <em>« L'art de profiter seul »</em>
+          </header>
+          <div class="mb__grid">
+            <div class="mb__frame mb__frame--wide"><img src="images/pitch/myslf-herbes.jpg" alt="Yahya allongé dans les herbes hautes" loading="lazy"><span>Plan 01 · Fin d'après-midi</span><i>00:00:04:12</i></div>
+            <div class="mb__frame mb__frame--tall"><img src="images/pitch/myslf-flacon.jpg" alt="Le flacon MYSLF dans les herbes" loading="lazy"><span>Le flacon</span><i>00:00:12:08</i></div>
+            <div class="mb__frame"><img src="images/pitch/process-da.jpg" alt="Lecture au soleil" loading="lazy"><span>Lecture</span><i>00:00:05:20</i></div>
+            <div class="mb__frame"><img src="images/pitch/myslf-spray.jpg" alt="Le geste du parfum" loading="lazy"><span>Le geste</span><i>00:00:14:03</i></div>
+          </div>
+          <div class="mb__palette" aria-label="Palette de couleurs">
+            <span><b></b>Lin<small>#E8D5B2</small></span>
+            <span><b></b>Blé<small>#D1B38C</small></span>
+            <span><b></b>Miel<small>#AD936D</small></span>
+            <span><b></b>Olive<small>#4E512D</small></span>
+            <span><b></b>Sous-bois<small>#1B2418</small></span>
+          </div>
+          <footer class="mb__foot">
+            <p>Un après-midi d'été. Personne à attendre. Juste soi.</p>
+            <ul><li>Lumière dorée</li><li>Herbes hautes</li><li>Lin froissé</li><li>Silence</li><li>Grain argentique</li></ul>
+          </footer>
+        </figure>
       </div>
     </section>
 
@@ -153,7 +179,7 @@
     <video controls playsinline></video>
   </div>
 
-  <script src="assets/js/data.js?v=20261130b"></script>
-  <script src="assets/js/pitch.js?v=20261130b"></script>
+  <script src="assets/js/data.js?v=20261130c"></script>
+  <script src="assets/js/pitch.js?v=20261130c"></script>
 </body>
 </html>
