@@ -1685,3 +1685,16 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .pvalue, .pdeliv { grid-template-columns: 1fr; }
   .pvalue { gap: 18px; margin-top: 24px; }
 }
+
+/* Présentation : diapo contact avec un flacon en grand sur la droite */
+.slide--contact2 .pcontact__media { position: absolute; inset: 0 0 0 auto; width: 44%; overflow: hidden; }
+.slide--contact2 .pcontact__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.06); transition: transform 1.8s var(--ease); }
+.slide--contact2.is-active .pcontact__media img { transform: none; }
+.slide--contact2 .pcontact__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 30%, transparent 60%); }
+.slide--contact2 .slide__in { position: relative; z-index: 1; }
+.slide--contact2 .ptitle { max-width: 62%; }
+@media (max-width: 767px) {
+  .slide--contact2 .pcontact__media { inset: 0; width: 100%; }
+  .slide--contact2 .pcontact__media::after { background: linear-gradient(to top, #000 15%, rgba(0,0,0,.5) 60%, rgba(0,0,0,.2)); }
+  .slide--contact2 .ptitle { max-width: none; }
+}
