@@ -1708,3 +1708,14 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
 .pitch-page .pvalue b, .pitch-page .pdeliv b { font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; }
 .pitch-page .pstory__cap b { font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; }
 @media (min-width: 768px) and (max-height: 800px) { .pitch-page .ph2 { font-size: clamp(22px, 2.2vw, 30px); } }
+
+/* Présentation : taille intermédiaire des titres */
+.pitch-page .ptitle { font-size: clamp(48px, 6.2vw, 96px); }
+.pitch-page .ptitle--md { font-size: clamp(44px, 4.6vw, 72px); }
+.pitch-page .ph2 { font-size: clamp(30px, 3.4vw, 52px); line-height: 1.08; letter-spacing: -.03em; }
+.pitch-page .plead { font-size: clamp(16px, 1.3vw, 19px); }
+.pitch-page .pvalue b, .pitch-page .pdeliv b { font-size: clamp(18px, 1.6vw, 23px); }
+.pitch-page .slide--contact2 .ph2 { font-size: clamp(40px, 4.6vw, 72px); max-width: 56%; }
+@media (min-width: 768px) and (max-height: 800px) { .pitch-page .ph2 { font-size: clamp(26px, 2.8vw, 40px); } .pitch-page .slide--contact2 .ph2 { font-size: clamp(34px, 3.8vw, 56px); } }
+@media (max-width: 767px) { .pitch-page .slide--contact2 .ph2 { max-width: none; } }
+@media (min-width: 768px) { .pitch-page .slide--contact2 .slide__in { align-self: center; margin-bottom: 0; } }
