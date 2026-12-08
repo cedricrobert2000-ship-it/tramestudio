@@ -1698,3 +1698,4 @@ section > .strip.container::before { left: var(--gutter); right: var(--gutter); 
   .slide--contact2 .pcontact__media::after { background: linear-gradient(to top, #000 15%, rgba(0,0,0,.5) 60%, rgba(0,0,0,.2)); }
   .slide--contact2 .ptitle { max-width: none; }
 }
+.slide--contact2 .pcontact__media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
