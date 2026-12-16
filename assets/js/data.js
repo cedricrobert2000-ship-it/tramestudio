@@ -64,11 +64,11 @@ window.TRAME = {
 
   /* Projets empilés sur l'accueil (section « Nos derniers projets ») — images 16:9 */
   projects: [
-    { title: "Alone",              cat: "Marque · Film",          year: "2026", img: "cinema/alone.jpg",     href: "influence.html#alone" },
+    { title: "Alone",              cat: "Marque · Film",          year: "2026", img: "cinema/alone.jpg",     video: "videos/loop-alone.mp4",   href: "influence.html#alone" },
+    { title: "MYSLF — Yahya",      cat: "Influence · Parfum",     year: "2026", img: "cinema/myslf.jpg",     video: "videos/hero-myslf.mp4",   href: "influence.html#reels" },
+    { title: "Sauvage — Yahya",    cat: "Influence · Parfum",     year: "2026", img: "cinema/sauvage.jpg",   video: "videos/loop-sauvage.mp4", href: "influence.html#reels" },
     { title: "Diagonale des Fous", cat: "Sport · Grand Raid",     year: "2026", img: "cinema/diagonale.jpg", href: "sport.html" },
-    { title: "Sauvage — Yahya",    cat: "Influence · Parfum",     year: "2026", img: "cinema/sauvage.jpg",   href: "influence.html#reels" },
     { title: "Un mariage",         cat: "Mariage · Photo & film", year: "2026", img: "cinema/mariage.jpg",   href: "mariage.html" },
-    { title: "MYSLF — Yahya",      cat: "Influence · Parfum",     year: "2026", img: "cinema/myslf.jpg",     href: "influence.html#reels" },
   ],
 
   /* MARIAGE — la galerie de la page mariage.html */

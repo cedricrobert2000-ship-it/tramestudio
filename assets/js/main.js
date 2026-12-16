@@ -815,33 +815,39 @@
     (host && host !== sec ? sec : sec).prepend(st);
   });
 
-  /* ---------- Projets empilés (accueil) ---------- */
-  const stackList = $("#stack-list");
-  if (stackList && D.projects) {
-    stackList.innerHTML = D.projects.map((p, i) => `
-      <a class="stack__card" href="${esc(p.href)}" data-i="${i}">
-        <span class="stack__media"><img src="${img(p.img)}" alt="${esc(p.title)} : ${esc(p.cat)}" loading="lazy" decoding="async"></span>
-        <span class="stack__cap"><span><b>${esc(p.title)}</b><small>${esc(p.cat)}</small></span><span>${esc(p.year)}</span></span>
-      </a>`).join("");
-    const cards = $$(".stack__card", stackList);
-    cards.forEach((c) => c.style.setProperty("--i", c.dataset.i));
-    if (!reduced) {
-      let queued = false;
-      const stackUpdate = () => {
-        queued = false;
-        cards.forEach((c, i) => {
-          const n = cards[i + 1];
-          if (!n) return;
-          const r = c.getBoundingClientRect(), rn = n.getBoundingClientRect();
-          const p = Math.min(1, Math.max(0, (r.bottom - rn.top) / r.height));
-          c.style.transform = p ? `scale(${(1 - p * 0.08).toFixed(4)})` : "";
-          c.style.filter = p ? `brightness(${(1 - p * 0.55).toFixed(3)})` : "";
-        });
+  /* ---------- Projets (accueil) : grille, vidéo au survol (à l'écran sur mobile) ---------- */
+  const workGrid = $("#work-grid");
+  if (workGrid && D.projects) {
+    workGrid.innerHTML = D.projects.map((p, i) => {
+      const v = safeVideo(p.video);
+      const cls = i === 0 ? " pgrid__card--top pgrid__card--wide" : i === 1 ? " pgrid__card--top" : "";
+      return `
+      <a class="pgrid__card rise${cls}" href="${esc(p.href)}">
+        <span class="pgrid__media">
+          <img src="${img(p.img)}" alt="${esc(p.title)} : ${esc(p.cat)}" loading="lazy" decoding="async">
+          ${v ? `<video muted loop playsinline preload="none" data-src="${v}" aria-hidden="true"></video>` : ""}
+        </span>
+        <span class="pgrid__cap"><span><b>${esc(p.title)}</b><small>${esc(p.cat)}</small></span><span class="pgrid__year">${esc(p.year)} <i aria-hidden="true">→</i></span></span>
+      </a>`;
+    }).join("");
+    const touch = matchMedia("(hover: none)").matches;
+    $$(".pgrid__card", workGrid).forEach((card) => {
+      const vid = $("video", card);
+      if (!vid || reduced) return;
+      const play = () => {
+        if (!vid.src) vid.src = vid.dataset.src;
+        vid.play().then(() => card.classList.add("is-playing")).catch(() => {});
       };
-      addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(stackUpdate); } }, { passive: true });
-      addEventListener("resize", stackUpdate);
-      stackUpdate();
-    }
+      const stop = () => { vid.pause(); card.classList.remove("is-playing"); };
+      if (touch) {
+        new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { threshold: 0.6 }).observe(card);
+      } else {
+        card.addEventListener("mouseenter", play);
+        card.addEventListener("mouseleave", stop);
+        card.addEventListener("focus", play);
+        card.addEventListener("blur", stop);
+      }
+    });
   }
 
   /* ---------- Menu en noir au-dessus des sections claires (pages sombres) ---------- */
